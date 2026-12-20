@@ -1,9 +1,15 @@
 name: 'kubectl & helm'
 author: 'Junv'
 description: 'A Github action for using kubectl and helm to deploy applications to Kubernetes cluster'
+inputs:
+  args:
+    description: 'Shell commands to execute in the checked-out workspace'
+    required: true
 runs:
   using: 'docker'
   image: 'Dockerfile'
+  # The runner exports INPUT_ARGS. Avoid parsing the shell program as Docker arguments.
+  args: []
 branding:
   icon: 'truck'
   color: 'blue'

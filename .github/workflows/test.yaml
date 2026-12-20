@@ -1,0 +1,45 @@
+name: Test the action
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Preserve folded arguments
+        uses: ./
+        with:
+          args: >-
+            test "two words" =
+            'two words'
+      - name: Preserve multiline commands
+        uses: ./
+        with:
+          args: |
+            value="two words"
+            test "$value" = 'two words'
+            test "a\"b" = 'a"b'
+      - name: Propagate shell failure
+        id: failure
+        continue-on-error: true
+        uses: ./
+        with:
+          args: |
+            exit 37
+            true
+      - name: Verify the action reported failure
+        if: steps.failure.outcome != 'failure'
+        run: exit 1
+      - name: Install kind
+        run: |
+          curl -fsSL --retry 3 https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-amd64 -o "$RUNNER_TEMP/kind"
+          echo "eb244cbafcc157dff60cf68693c14c9a75c4e6e6fedaf9cd71c58117cb93e3fa  $RUNNER_TEMP/kind" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/kind"
+      - name: Exercise install, upgrade and rollback
+        env:
+          KIND: ${{ runner.temp }}/kind
+        run: tests/smoke.sh

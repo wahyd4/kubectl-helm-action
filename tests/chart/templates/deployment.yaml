@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smoke
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smoke
+  template:
+    metadata:
+      labels:
+        app: smoke
+    spec:
+      containers:
+        - name: smoke
+          image: {{ required "image is required" .Values.image | quote }}
+          command: [sh, -c, "sleep 3600"]
+          readinessProbe:
+            exec:
+              command: [sh, -c, "true"]
+            periodSeconds: 1
