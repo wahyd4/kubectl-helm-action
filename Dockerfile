@@ -22,6 +22,15 @@ RUN apk add --no-cache bash ca-certificates curl gettext git jq openssh \
     && helm version --short \
     && kubectl version --client
 
+RUN case "$TARGETARCH" in \
+        amd64) yq_sha=0d6aaf1cf44a8d18fbc7ed0ef14f735a8df8d2e314c4cc0f0242d35c0a440c95 ;; \
+        arm64) yq_sha=9431f0fa39a0af03a152d7fe19a86e42e9ff28d503ed4a70598f9261ec944a97 ;; \
+    esac \
+    && curl -fsSL --retry 3 "https://github.com/mikefarah/yq/releases/download/v4.40.5/yq_linux_$TARGETARCH" -o /usr/local/bin/yq \
+    && echo "$yq_sha  /usr/local/bin/yq" | sha256sum -c - \
+    && chmod 0755 /usr/local/bin/yq \
+    && yq --version
+
 WORKDIR /app
 COPY run.sh .
 ENTRYPOINT ["/app/run.sh"]

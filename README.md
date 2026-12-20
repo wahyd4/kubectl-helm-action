@@ -1,8 +1,8 @@
 # kubectl-helm-action
 
 Run Helm and kubectl commands in a GitHub Actions Docker step on Linux amd64 or arm64.
-The image includes Helm v4.3.1 and kubectl v1.35.12. The Docker build checks the
-downloaded binaries and prints both versions.
+The image includes Helm v4.3.1, kubectl v1.35.12 and Mike Farah's yq v4.40.5.
+The Docker build verifies each download's SHA-256 checksum and prints its version.
 
 | Cluster | Kubernetes |
 | --- | --- |
@@ -57,7 +57,11 @@ tools for future runs. It does not roll back a release or its data.
 Run `tests/smoke.sh` with Docker and kind v0.31.0. It uses a disposable
 cluster and kubeconfig and verifies quoted and multiline inputs, the exact
 failure status, first install, an upgrade with no rollout, an image upgrade
-and the rollback after a failed image pull. Set `KIND` to the kind binary
+and the rollback after a failed image pull. It also checks YAML parsing with yq.
+In a separate namespace, the previous image installs a release with Helm 3.13.3.
+Helm 4 then upgrades it and rolls back to revision 1. The test checks the
+Deployment UID, Helm ownership metadata, running image and release history.
+Set `KIND` to the kind binary
 path or set `KIND_NODE_IMAGE` to test another supported Kubernetes version.
 
 1. Publish the reviewed candidate commit to a separate release ref so
