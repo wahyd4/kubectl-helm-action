@@ -1,0 +1,37 @@
+Third-Party Contributions
+=========================
+
+This repository contains contributions from other authors that were submitted
+under the MIT License while the repository was MIT-licensed. Those
+contributions remain available under the MIT License, and their terms are not
+changed by the repository's current MITNC-1.0 license. Releases published
+before 2026-12-20 were released under the MIT License and remain available
+under MIT.
+
+- "Update Dockerfile" — alessioerosferri, 2022-02-17 (5f6c94c01c)
+- "Make it clear base64 encoding is not encryption" — mikemonteith-livi, 2022-05-05 (a0e9b4c458)
+- "Update dockerfile to actual kubectl/helm versions" — Ivan E, 2022-10-07 (53988abd17)
+- "Update Dockerfile" — lltr, 2023-08-21 (53c5ebcc9d)
+
+The MIT License (for the contributions above)
+---------------------------------------------
+
+Copyright (c) the respective contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
